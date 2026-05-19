@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prime Ride - A propos</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="about.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .video-background { margin-top: 0; }
+    .about-features { list-style: none; padding-top: 20px; }
+    .about-features li { margin-bottom: 10px; }
+    .about-features i { color: var(--green); margin-right: 10px; }
+  </style>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="general.css">
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+    <header style="background-color: rgba(0,0,0,0.9);">
+        <nav style="border-bottom:none; backdrop-filter:none; background:transparent;">
+            <a class="logo" href="index.html">Prime Ride</a>
+            <div class="menu">
+                <a href="index.html">Accueil</a>
+                <a href="about.html">A propos</a>
+                <a href="vehicules.html">Vehicules</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#specials">Offres</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="vehicules.html" class="book-now-btn">Reserver</a>
+            </div>
+        </nav>
+    </header>
+
+<section class="video-background">
+    <video autoplay muted loop id="aboutVideo">
+        <source src="img/super-car-automobile-bg.mp4" type="video/mp4">
+        <!-- Fallback image if video doesn't load -->
+        <img src="img/audi-r8.jpg" alt="About Prime Ride">
+    </video>
+    <div class="video-overlay"></div>
+    <div class="video-content">
+        <div class="container">
+            <div class="about-text">
+                <h2>A propos de Prime Ride</h2>
+                <p>Prime Ride est un service de location de voitures premium offrant la meilleure selection de vehicules pour tous les besoins. Fondes en 2010, nous sommes devenus un nom de confiance dans le transport de luxe et regulier.</p>
+                <p>Notre mission est de fournir un service exceptionnel, des vehicules de qualite superieure et des experiences de conduite inoubliables a tous nos clients, en Algerie et partout ailleurs.</p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Support Client 24/7</li>
+                    <li><i class="fas fa-check-circle"></i> Pas de frais caches</li>
+                    <li><i class="fas fa-check-circle"></i> Annulation gratuite</li>
+                    <li><i class="fas fa-check-circle"></i> Vehicules inspectes et garantis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>(c) 2025 <span>Prime Ride</span> - Tous droits reserves</footer>
+
+</body>
+</html>
+

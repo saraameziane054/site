@@ -1,0 +1,209 @@
+/* --------------------------------------
+   VARIABLES & RESET
+-------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:        #d4af37;
+  --green-dark:   #b8972e;
+  --green-light:  rgba(212, 175, 55, 0.1);
+  --green-glow:   rgba(212, 175, 55, 0.18);
+  --black:        #ffffff;
+  --white:        #121212;
+  --gray-50:      #1a1a1a;
+  --gray-100:     #242424;
+  --gray-200:     #333333;
+  --gray-400:     #ffffff;
+  --gray-600:     #ffffff;
+  --gray-800:     #f0f0f0;
+  --font-h:       'Poppins', sans-serif;
+  --font-b:       'Poppins', sans-serif;
+  --r-sm:  5px;
+  --r-md:  10px;
+  --r-lg:  10px;
+  --r-xl:  30px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-b);
+  background: var(--gray-50);
+  color: var(--black);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------
+   TYPOGRAPHY
+-------------------------------------- */
+h1, h2, h3, h4 { font-family: var(--font-h); font-weight: 600; }
+h1 { font-size: 36px; line-height: 1.15; }
+h2 { font-size: 26px; }
+h3 { font-size: 18px; }
+p  { color: var(--gray-600); font-size: 15px; }
+
+.accent { color: var(--green); }
+
+/* --------------------------------------
+   NAVBAR
+-------------------------------------- */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(18,18,18,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-200);
+}
+.nav-inner {
+  max-width: 1000px; margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-h); font-size: 22px; font-weight: 700;
+  color: var(--black); text-decoration: none; letter-spacing: -0.5px;
+}
+.logo span { color: var(--green); }
+.nav-steps {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--gray-400);
+}
+.step { padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+.step.done  { color: var(--green-dark); background: var(--green-light); }
+.step.active{ color: var(--white); background: var(--green); }
+.step.todo  { color: var(--gray-400); }
+.step-sep   { font-size: 10px; color: var(--gray-200); }
+.back-link {
+  font-size: 14px; color: var(--gray-600); text-decoration: none;
+  display: flex; align-items: center; gap: 4px;
+  border: 1px solid var(--gray-200); border-radius: var(--r-sm);
+  padding: 5px 12px; transition: all 0.2s;
+}
+.back-link:hover { border-color: var(--green); color: var(--green); }
+
+/* --------------------------------------
+   LAYOUT WRAPPER
+-------------------------------------- */
+.wrapper {
+  max-width: 1000px; margin: 0 auto;
+  padding: 100px 1.5rem 5rem;
+}
+
+/* --------------------------------------
+   BUTTONS
+-------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-h); font-size: 15px; font-weight: 600;
+  border: none; cursor: pointer; transition: all 0.2s;
+  border-radius: var(--r-xl); padding: 14px 30px;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--green); color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--green-glow);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-outline {
+  background: transparent; color: var(--green);
+  border: 1.5px solid var(--green);
+}
+.btn-outline:hover { background: var(--green-light); }
+.btn-full { width: 100%; }
+
+/* --------------------------------------
+   BADGE
+-------------------------------------- */
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  padding: 3px 10px; border-radius: 20px;
+  background: var(--green-light); color: var(--green-dark);
+}
+.badge-gray { background: var(--gray-100); color: var(--gray-600); }
+
+/* --------------------------------------
+   CARDS
+-------------------------------------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg);
+  transition: all 0.2s ease;
+}
+.card:hover {
+  border-color: var(--green);
+  box-shadow: 0 6px 24px var(--green-glow);
+}
+
+/* --------------------------------------
+   FORM ELEMENTS
+-------------------------------------- */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--gray-800); margin-bottom: 6px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid var(--gray-200); border-radius: var(--r-sm);
+  font-family: var(--font-b); font-size: 14px;
+  color: var(--black); background: var(--white);
+  outline: none; transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+.form-group input:disabled {
+  background: var(--gray-50); color: var(--gray-600); cursor: not-allowed;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.auto-tag {
+  font-size: 10px; font-weight: 500;
+  background: var(--green-light); color: var(--green-dark);
+  padding: 2px 8px; border-radius: 20px; margin-left: 6px;
+}
+.required { color: #E24B4A; }
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* --------------------------------------
+   PAGE HEADER
+-------------------------------------- */
+.page-header { margin-bottom: 2.5rem; }
+.page-header .eyebrow {
+  font-size: 12px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--green); margin-bottom: 8px;
+}
+.page-header h1 { color: var(--black); margin-bottom: 8px; }
+.page-header p  { max-width: 500px; }
+
+/* --------------------------------------
+   FOOTER
+-------------------------------------- */
+footer {
+  text-align: center; padding: 2rem;
+  border-top: 1px solid var(--gray-200);
+  font-size: 13px; color: var(--gray-400);
+}
+footer span { color: var(--green); }
+
+/* --------------------------------------
+   RESPONSIVE
+-------------------------------------- */
+@media (max-width: 640px) {
+  h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .nav-steps { display: none; }
+  .wrapper { padding: 1.5rem 1rem 4rem; }
+}
