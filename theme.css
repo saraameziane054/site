@@ -171,10 +171,6 @@ h6,
 p,
 .section-subtitle,
 .section-head span,
-.cat-card p,
-.cat-count,
-.vehicle-spec,
-.price span,
 .client-info span,
 .footer-col p,
 .footer-bottom p,
@@ -197,8 +193,6 @@ footer p,
 }
 
 .search-box,
-.cat-card,
-.vehicle-card,
 .service-card,
 .testimonial-content,
 .special-card,
@@ -228,14 +222,26 @@ footer p,
   border-color: rgba(212, 175, 55, 0.22) !important;
 }
 
+.car-thumb,
+.summary-car-thumb {
+  overflow: hidden;
+}
+
+.car-thumb img,
+.summary-car-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  object-fit: cover !important;
+  object-position: center;
+}
+
 .btn,
 .book-now-btn,
 .search-btn,
 .submit-btn,
 .car-btn,
 .btn-primary,
-.show_more_option,
-.category-btn.active,
 .dur-btn.selected,
 .newsletter-form button {
   background: #d4af37 !important;
@@ -249,7 +255,6 @@ footer p,
 .submit-btn:hover,
 .car-btn:hover,
 .btn-primary:hover,
-.show_more_option:hover,
 .newsletter-form button:hover {
   background: #f1d27a !important;
   border-color: #f1d27a !important;
@@ -257,7 +262,6 @@ footer p,
 }
 
 .btn-outline,
-.category-btn,
 .dur-btn,
 .login-btn {
   background: transparent !important;
@@ -266,7 +270,6 @@ footer p,
 }
 
 .btn-outline:hover,
-.category-btn:hover,
 .dur-btn:hover,
 .login-btn:hover {
   background: rgba(212, 175, 55, 0.16) !important;
@@ -772,5 +775,49 @@ nav .social,
   .nav-logo {
     min-width: 150px !important;
     height: 40px !important;
+  }
+}
+
+/* Header uniforme sur toutes les pages, independant des videos de fond */
+body > header,
+body > header.scrolled,
+body > header[style],
+body > header.scrolled[style] {
+  height: 72px !important;
+  min-height: 72px !important;
+  background: #050505 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: none !important;
+}
+
+body > header nav,
+body > header.scrolled nav,
+body > header nav[style],
+body > header.scrolled nav[style] {
+  height: 72px !important;
+  min-height: 72px !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+}
+
+body > header .logo,
+body > header.scrolled .logo,
+body > header .nav-logo {
+  color: #d4af37 !important;
+}
+
+@media (max-width: 560px) {
+  body > header,
+  body > header.scrolled,
+  body > header[style],
+  body > header.scrolled[style],
+  body > header nav,
+  body > header.scrolled nav,
+  body > header nav[style],
+  body > header.scrolled nav[style] {
+    height: 66px !important;
+    min-height: 66px !important;
   }
 }

@@ -626,66 +626,125 @@
   </style>
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="general.css">
-    <style>
-      /* -- Categories (Conservees) ----------------------- */
-      .section-head {
-        display: flex; align-items: center; justify-content: space-between;
-        margin-bottom: 1.25rem;
-      }
-      .section-head h2 { font-size: 22px; }
-      .section-head span { font-size: 13px; color: var(--gray-400); }
-  
-      .cats-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 14px;
-        margin-bottom: 3rem;
-      }
-      .cat-card {
-        background: var(--white);
-        border: 1px solid var(--gray-200);
-        border-radius: var(--r-lg);
-        padding: 1.5rem;
-        cursor: pointer;
-        text-decoration: none;
-        display: block;
-        transition: all 0.22s ease;
-        position: relative;
-        overflow: hidden;
-        text-align: left;
-      }
-      .cat-card::after {
-        content: '->';
-        position: absolute;
-        top: 1.25rem; right: 1.25rem;
-        font-size: 18px;
-        color: var(--green);
-        opacity: 0;
-        transform: translateX(-6px);
-        transition: all 0.2s;
-      }
-      .cat-card:hover { border-color: var(--green); transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-      .cat-card:hover::after { opacity: 1; transform: translateX(0); }
-      .cat-icon-wrap {
-        width: 58px; height: 58px;
-        background: var(--green-light);
-        border-radius: var(--r-md);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 30px;
-        margin-bottom: 1rem;
-      }
-      .cat-card h3 { font-size: 17px; color: var(--black); margin-bottom: 4px; }
-      .cat-card p  { font-size: 13px; color: var(--gray-600); margin-bottom: 10px; }
-      .cat-meta {
-        display: flex; align-items: center; justify-content: space-between;
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px solid var(--gray-100);
-      }
-      .cat-count { font-size: 12px; color: var(--gray-400); }
-      .cat-from  { font-size: 13px; font-weight: 600; color: var(--green); font-family: var(--font-h); }
-    </style>
     <link rel="stylesheet" href="theme.css">
+    <style>
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+      }
+      .hero .text {
+        z-index: 2;
+      }
+
+      /* -- How to Reserve Section ---------------- */
+      .how-to-reserve-section {
+        padding: 5rem 5%;
+        background: linear-gradient(180deg, rgba(8,8,8,0.5) 0%, rgba(8,8,8,0.8) 100%);
+      }
+      .how-to-reserve-section h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        color: var(--gold, #d4af37);
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+      .how-to-reserve-section .section-subtitle {
+        text-align: center;
+        color: var(--muted, #d8cfbc);
+        margin-bottom: 3rem;
+        font-size: 1rem;
+      }
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .step-card {
+        background: #121212;
+        border: 1px solid rgba(212, 175, 55, 0.24);
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+      .step-card:hover {
+        border-color: var(--gold, #d4af37);
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      }
+      .step-number {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: var(--gold, #d4af37);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #080808;
+      }
+      .step-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(212, 175, 55, 0.12);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: var(--gold, #d4af37);
+      }
+      .step-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        color: #f7f1df;
+        margin-bottom: 0.8rem;
+      }
+      .step-card p {
+        color: #d8cfbc;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+      .steps-cta {
+        text-align: center;
+        margin-top: 3rem;
+      }
+      .steps-cta .btn {
+        display: inline-block;
+        background: var(--gold, #d4af37);
+        color: #080808;
+        padding: 1rem 2.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .steps-cta .btn:hover {
+        background: #f1d27a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      }
+    </style>
     <script src="script.js"></script>
 </head>
 <body>
@@ -716,7 +775,7 @@
             <h1>Trouvez votre <br> <span>Vehicule ideal</span></h1>
             <p>Choisissez une categorie et reservez en quelques minutes.</p>
             <div class="hero-buttons">
-                <a href="#categories" class="btn">Explorer</a>
+                <a href="vehicules.html" class="btn">Explorer</a>
                 <a href="about.html" class="btn-outline">A propos de nous</a>
             </div>
         </div>
@@ -742,52 +801,46 @@
         </div>
     </section>
 
-    <section class="fleet-section" id="categories" style="padding-top: 50px;">
+    <section class="categories-section" id="categories">
         <div class="container">
-            <div class="section-head">
-                <h2>Nos categories</h2>
-                <span>4 categories disponibles</span>
-            </div>
-            
-            <div class="cats-grid">
-                <a class="cat-card" href="vehicules.html?cat=citadine">
-                <div class="cat-icon-wrap" style="background:transparent;"><img src="placeholder.jpg" alt="Citadines" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
-                <h3>Citadines</h3>
-                <p>Compactes et economiques, parfaites pour la ville.</p>
-                <div class="cat-meta">
-                    <span class="cat-count">4 vehicules</span>
-                    <span class="cat-from">A partir de 1 700 DA/j</span>
-                </div>
+            <h2>Nos Categories</h2>
+            <p class="section-subtitle">Choisissez rapidement le type de vehicule adapte a votre trajet</p>
+
+            <div class="home-categories-grid">
+                <a class="home-category-card" href="vehicules.html?cat=citadine">
+                    <div class="home-category-content">
+                        <div class="home-category-icon"><i class="fas fa-city"></i></div>
+                        <h3>Citadines</h3>
+                        <p>Compactes, economiques et parfaites pour la ville.</p>
+                        <span>6 vehicules</span>
+                    </div>
                 </a>
-            
-                <a class="cat-card" href="vehicules.html?cat=suv">
-                <div class="cat-icon-wrap" style="background:transparent;"><img src="placeholder.jpg" alt="SUV" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
-                <h3>SUV</h3>
-                <p>Spacieux et robustes, pour la famille ou l'aventure.</p>
-                <div class="cat-meta">
-                    <span class="cat-count">3 vehicules</span>
-                    <span class="cat-from">A partir de 3 500 DA/j</span>
-                </div>
+
+                <a class="home-category-card" href="vehicules.html?cat=suv">
+                    <div class="home-category-content">
+                        <div class="home-category-icon"><i class="fas fa-car-side"></i></div>
+                        <h3>SUV</h3>
+                        <p>Spacieux et robustes pour la famille ou l'aventure.</p>
+                        <span>6 vehicules</span>
+                    </div>
                 </a>
-            
-                <a class="cat-card" href="vehicules.html?cat=berline">
-                <div class="cat-icon-wrap" style="background:transparent;"><img src="placeholder.jpg" alt="Berlines" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
-                <h3>Berlines</h3>
-                <p>Elegance et confort pour vos deplacements pro ou perso.</p>
-                <div class="cat-meta">
-                    <span class="cat-count">3 vehicules</span>
-                    <span class="cat-from">A partir de 4 500 DA/j</span>
-                </div>
+
+                <a class="home-category-card" href="vehicules.html?cat=berline">
+                    <div class="home-category-content">
+                        <div class="home-category-icon"><i class="fas fa-taxi"></i></div>
+                        <h3>Berlines</h3>
+                        <p>Elegance et confort pour vos deplacements premium.</p>
+                        <span>6 vehicules</span>
+                    </div>
                 </a>
-            
-                <a class="cat-card" href="vehicules.html?cat=utilitaire">
-                <div class="cat-icon-wrap" style="background:transparent;"><img src="placeholder.jpg" alt="Utilitaires" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
-                <h3>Utilitaires</h3>
-                <p>Grand volume pour vos demenagements et livraisons.</p>
-                <div class="cat-meta">
-                    <span class="cat-count">2 vehicules</span>
-                    <span class="cat-from">A partir de 3 800 DA/j</span>
-                </div>
+
+                <a class="home-category-card" href="vehicules.html?cat=utilitaire">
+                    <div class="home-category-content">
+                        <div class="home-category-icon"><i class="fas fa-truck"></i></div>
+                        <h3>Utilitaires</h3>
+                        <p>Grand volume pour vos demenagements et livraisons.</p>
+                        <span>6 vehicules</span>
+                    </div>
                 </a>
             </div>
         </div>
@@ -848,9 +901,9 @@
                         </div>
                         <p>"La Clio que j'ai louee etait en parfait etat et a rendu mon voyage d'affaires beaucoup plus agreable. Excellent service !"</p>
                         <div class="client-info">
-                            <img src="img/client1.jpg" alt="Michael Johnson">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Karim Benali">
                             <div>
-                                <h4>Mehdi Amine</h4>
+                                <h4>Karim Benali</h4>
                                 <span>Cadre d'entreprise</span>
                             </div>
                         </div>
@@ -867,9 +920,9 @@
                         </div>
                         <p>"Nos vacances en famille ont ete formidables grace au SUV Dacia Duster que nous avons loue. Processus fluide de bout en bout."</p>
                         <div class="client-info">
-                            <img src="img/client2.jpg" alt="Sarah Williams">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Fatima Zohra">
                             <div>
-                                <h4>Sarah Belaid</h4>
+                                <h4>Fatima Zohra</h4>
                                 <span>Vacanciere en famille</span>
                             </div>
                         </div>
@@ -886,14 +939,120 @@
                         </div>
                         <p>"En tant que passionne d'automobile, j'apprecie la flotte bien entretenue. La Mercedes etait tout ce que j'esperais !"</p>
                         <div class="client-info">
-                            <img src="img/client3.jpg" alt="David Chen">
+                            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Amine Boudiaf">
                             <div>
-                                <h4>Yanis Mansouri</h4>
+                                <h4>Amine Boudiaf</h4>
                                 <span>Passionne d'automobile</span>
                             </div>
                         </div>
                     </div>
                 </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Service impeccable et vehicules toujours propres. J'ai loue plusieurs fois pour mes deplacements professionnels et je suis toujours satisfait."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Yacine Hadj">
+                            <div>
+                                <h4>Yacine Hadj</h4>
+                                <span>Entrepreneur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"La location avec Prime Ride est toujours simple et rapide. Les prix sont competitifs et le personnel est tres professionnel."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Leila Cherif">
+                            <div>
+                                <h4>Leila Cherif</h4>
+                                <span>Professeure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"J'ai loue un utilitaire pour mon demenagement et tout s'est parfaitement passe. Vehicule en bon etat et service client au top."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Mohamed Kaci">
+                            <div>
+                                <h4>Mohamed Kaci</h4>
+                                <span>Artisan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-to-reserve-section">
+        <div class="container">
+            <h2>Comment Reserver</h2>
+            <p class="section-subtitle">Reservez votre vehicule en 4 etapes simples</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Choisissez votre vehicule</h3>
+                    <p>Parcourez notre catalogue et selectionnez la categorie et le vehicule qui correspondent a vos besoins.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Selectionnez vos dates</h3>
+                    <p>Indiquez vos dates de prise en charge et de retour pour verifier la disponibilite du vehicule.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <h3>Remplissez le formulaire</h3>
+                    <p>Completez vos informations personnelles et les details de la reservation.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Confirmez et reservez</h3>
+                    <p>Verifiez les details et confirmez votre reservation. Vous recevrez une confirmation par email.</p>
+                </div>
+            </div>
+            
+            <div class="steps-cta">
+                <a href="vehicules.html" class="btn">Commencer ma reservation</a>
             </div>
         </div>
     </section>
@@ -931,7 +1090,7 @@
                     <div class="special-price">
                         <span>Tarification sur mesure</span>
                     </div>
-                    <a href="about.html" class="btn">Contactez-nous</a>
+                    <a href="contact.html" class="btn">Contactez-nous</a>
                 </div>
             </div>
         </div>
@@ -979,10 +1138,46 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>(c) 2025 Prime Ride Location de Vehicules. Tous droits reserves.</p>
+                <p>(c) 2026 Prime Ride Location de Vehicules. Tous droits reserves.</p>
             </div>
         </div>
     </footer>
+
+<script>
+// Active menu link based on scroll position
+const sections = document.querySelectorAll('section[id]');
+const menuLinks = document.querySelectorAll('.menu a');
+
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - 200) {
+            current = section.getAttribute('id');
+        }
+    });
+
+    menuLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+        }
+    });
+});
+
+// Handle initial hash
+window.addEventListener('load', () => {
+    const hash = window.location.hash.substring(1);
+    if (hash) {
+        menuLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${hash}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>
-

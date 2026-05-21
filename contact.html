@@ -160,10 +160,36 @@
       justify-content: flex-end;
       padding-bottom: 3rem;
       padding-left: 5%;
-      background: linear-gradient(140deg, #0c0a07 0%, #151109 55%, #080808 100%);
+      background: #080808 url("img/audi-r8.jpg") center / cover no-repeat;
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.56) 48%, rgba(0, 0, 0, 0.3) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.86) 100%);
+      z-index: 1;
+    }
+
+    .hero > :not(video) {
+      position: relative;
+      z-index: 2;
     }
 
     .hero__car-bg {
@@ -631,49 +657,31 @@
 
   <!-- ---------- HEADER ---------- -->
   <header>
-    <nav>
-      <a href="index.html" class="nav-logo">
-        <div class="nav-logo__car">
-          <svg viewBox="120 70 650 120" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" stroke="#c8a45a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M120 150 C95 140, 85 120, 70 105 C95 108, 110 102, 120 88 C130 105, 150 110, 165 115 C150 126, 145 140, 150 155" />
-              <path d="M145 145 C120 132, 110 110, 95 92 C125 95, 140 88, 150 70 C160 90, 180 98, 195 104 C175 118, 168 132, 170 150" />
-              <path d="M165 125 C230 95, 310 78, 390 78 C455 78, 520 92, 575 110 C610 122, 650 124, 690 125" />
-              <path d="M300 110 C345 70, 430 65, 515 82 C545 88, 570 97, 600 108" />
-              <path d="M325 106 C365 82, 425 78, 485 88 C505 91, 523 97, 540 104" />
-              <path d="M248 120 C275 102, 305 96, 335 98" />
-              <path d="M180 145 C250 160, 335 166, 425 164 C515 162, 600 154, 675 140" />
-              <path d="M675 140 C705 140, 720 150, 735 165" />
-              <path d="M690 126 C718 130, 736 143, 748 158" />
-              <path d="M655 165 C660 140, 680 126, 705 126 C725 126, 742 140, 748 160" />
-              <path d="M245 170 C250 145, 270 130, 295 130 C320 130, 338 145, 343 165" />
-              <path d="M180 165 C235 178, 315 182, 400 180 C500 178, 585 172, 655 165" />
-            </g>
-          </svg>
-        </div>
-        <span class="nav-logo__name">Prime Ride</span>
-      </a>
-
+    <nav style="border-bottom:none; backdrop-filter:none; background:transparent;">
+      <a class="logo" href="index.html">Prime Ride</a>
       <div class="menu">
         <a href="index.html">Accueil</a>
         <a href="about.html">A propos</a>
         <a href="vehicules.html">Vehicules</a>
         <a href="index.html#services">Services</a>
         <a href="index.html#specials">Offres</a>
-        <a href="contact.html" class="active">Contact</a>
+        <a href="contact.html">Contact</a>
       </div>
 
-      <div class="nav-right">
-        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="vehicules.html" class="login-btn">Reserver</a>
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="vehicules.html" class="book-now-btn">Reserver</a>
       </div>
     </nav>
   </header>
 
   <!-- ---------- HERO ---------- -->
   <div class="hero">
+    <video autoplay muted loop playsinline preload="metadata" poster="img/audi-r8.jpg" aria-hidden="true">
+      <source src="img/super-car-automobile-bg.mp4" type="video/mp4">
+    </video>
     <span class="hero__bg-text">Contact</span>
 
     <div class="hero__car-bg">
@@ -696,8 +704,8 @@
     </div>
 
     <div class="hero__line"></div>
-    <div class="hero__tag">Prime Ride - Premium Car Rental</div>
-    <h1>Get In <em>Touch</em></h1>
+    <div class="hero__tag">Prime Ride - Location Premium de Voitures</div>
+    <h1>Restons en <em>Contact</em></h1>
   </div>
 
   <!-- ---------- BRAND BUTTON ---------- -->
@@ -709,7 +717,7 @@
         <div class="pr-btn__line"></div>
       </div>
     </button>
-    <span class="pr-sub">Premium Car Rental - Alger, Algerie</span>
+    <span class="pr-sub">Location Premium de Voitures - Alger, Algérie</span>
   </div>
 
   <!-- ---------- CONTACT ---------- -->
@@ -718,7 +726,7 @@
 
       <!-- INFO -->
       <div class="contact-info">
-        <h2>Contact Details</h2>
+        <h2>Nos Coordonnees</h2>
         <p>Notre equipe est disponible 6 jours sur 7 pour vous aider avec vos reservations et demandes.</p>
         <div class="gold-rule"></div>
 
@@ -841,7 +849,7 @@
   <!-- ---------- FOOTER ---------- -->
   <footer>
     <span class="footer-logo">Prime Ride</span>
-    <p>(c) 2025 Prime Ride. Tous droits reserves.</p>
+    <p>(c) 2026 Prime Ride. Tous droits reserves.</p>
     <div class="footer-links">
       <a href="#">Politique de confidentialite</a>
       <a href="#">Conditions generales</a>

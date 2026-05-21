@@ -9,6 +9,7 @@
     justify-content: flex-start;
     padding: 110px 0 60px;
     isolation: isolate;
+    background: #080808 url("img/audi-r8.jpg") center / cover no-repeat;
 }
 
 .video-background video {
@@ -19,6 +20,7 @@
     object-fit: cover;
     object-position: center;
     z-index: -2;
+    pointer-events: none;
 }
 
 .video-overlay {

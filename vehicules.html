@@ -646,18 +646,89 @@
       top: -100px; right: -60px;
       opacity: 0.1;
     }
-    .cat-banner-icon {
-      font-size: 52px;
-      width: 80px; height: 80px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+    .category-card-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      color: var(--gold);
     }
-    .cat-banner-info { position: relative; z-index: 1; }
     .cat-banner-info h1 { font-family: var(--font-d); color: var(--gold); font-size: 28px; margin-bottom: 4px; }
     .cat-banner-info p  { color: var(--muted); font-size: 14px; }
+
+    /* -- Category Selection ---------------- */
+    .category-selection {
+      padding: 2rem 0;
+    }
+    .category-selection h2 {
+      font-family: var(--font-d);
+      font-size: 2rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .category-selection > p {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.25s ease;
+      aspect-ratio: 1 / 1;
+      justify-content: center;
+    }
+    .category-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .category-card-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .category-card h3 {
+      font-family: var(--font-d);
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .category-card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .category-count {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
 
     /* -- Grille vehicules ------------------ */
     .cars-grid {
@@ -733,29 +804,8 @@
 <body>
 
   <header>
-    <nav>
-      <a href="index.html" class="nav-logo">
-        <div class="nav-logo__car">
-          <svg viewBox="120 70 650 120" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" stroke="#c8a45a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M120 150 C95 140, 85 120, 70 105 C95 108, 110 102, 120 88 C130 105, 150 110, 165 115 C150 126, 145 140, 150 155" />
-              <path d="M145 145 C120 132, 110 110, 95 92 C125 95, 140 88, 150 70 C160 90, 180 98, 195 104 C175 118, 168 132, 170 150" />
-              <path d="M165 125 C230 95, 310 78, 390 78 C455 78, 520 92, 575 110 C610 122, 650 124, 690 125" />
-              <path d="M300 110 C345 70, 430 65, 515 82 C545 88, 570 97, 600 108" />
-              <path d="M325 106 C365 82, 425 78, 485 88 C505 91, 523 97, 540 104" />
-              <path d="M248 120 C275 102, 305 96, 335 98" />
-              <path d="M180 145 C250 160, 335 166, 425 164 C515 162, 600 154, 675 140" />
-              <path d="M675 140 C705 140, 720 150, 735 165" />
-              <path d="M690 126 C718 130, 736 143, 748 158" />
-              <path d="M655 165 C660 140, 680 126, 705 126 C725 126, 742 140, 748 160" />
-              <path d="M245 170 C250 145, 270 130, 295 130 C320 130, 338 145, 343 165" />
-              <path d="M180 165 C235 178, 315 182, 400 180 C500 178, 585 172, 655 165" />
-            </g>
-          </svg>
-        </div>
-        <span class="nav-logo__name">Prime Ride</span>
-      </a>
-
+    <nav style="border-bottom:none; backdrop-filter:none; background:transparent;">
+      <a class="logo" href="index.html">Prime Ride</a>
       <div class="menu">
         <a href="index.html">Accueil</a>
         <a href="about.html">A propos</a>
@@ -765,20 +815,56 @@
         <a href="contact.html">Contact</a>
       </div>
 
-      <div class="nav-right">
-        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="vehicules.html" class="login-btn">Reserver</a>
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="vehicules.html" class="book-now-btn">Reserver</a>
       </div>
     </nav>
   </header>
 
 <div class="wrapper">
 
+  <!-- CATEGORY SELECTION -->
+  <div class="category-selection" id="category-selection">
+    <h2>Choisissez une Categorie de Vehicule</h2>
+    <p>Selectionnez le type de vehicule qui correspond a vos besoins</p>
+    
+    <div class="categories-grid">
+      <a href="#" class="category-card" onclick="selectCategory('citadine'); return false;">
+        <div class="category-card-icon"><i class="fas fa-city"></i></div>
+        <h3>Citadines</h3>
+        <p>Compactes & economiques - ideales pour la ville</p>
+        <span class="category-count">6 vehicules</span>
+      </a>
+
+      <a href="#" class="category-card" onclick="selectCategory('suv'); return false;">
+        <div class="category-card-icon"><i class="fas fa-car-side"></i></div>
+        <h3>SUV</h3>
+        <p>Spacieux & robustes - pour la famille ou l'aventure</p>
+        <span class="category-count">6 vehicules</span>
+      </a>
+
+      <a href="#" class="category-card" onclick="selectCategory('berline'); return false;">
+        <div class="category-card-icon"><i class="fas fa-taxi"></i></div>
+        <h3>Berlines</h3>
+        <p>Elegance & confort - voyagez avec style</p>
+        <span class="category-count">6 vehicules</span>
+      </a>
+
+      <a href="#" class="category-card" onclick="selectCategory('utilitaire'); return false;">
+        <div class="category-card-icon"><i class="fas fa-truck"></i></div>
+        <h3>Utilitaires</h3>
+        <p>Grand volume - pour vos demenagements et livraisons</p>
+        <span class="category-count">6 vehicules</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Banniere categorie -->
-  <div class="cat-banner" id="cat-banner">
-    <div class="cat-banner-icon" style="background:transparent;"><img id="cat-img" src="placeholder.jpg" style="max-width:100%; max-height:100%; object-fit:contain;" alt="Categorie"></div>
+  <div class="cat-banner" id="cat-banner" style="display: none;">
+    <div class="cat-banner-icon" style="background:transparent;"><i id="cat-icon" class="fas fa-city"></i></div>
     <div class="cat-banner-info">
       <h1 id="cat-title">Citadines</h1>
       <p id="cat-sub">Chargement...</p>
@@ -803,7 +889,7 @@
   <!-- ---------- FOOTER ---------- -->
   <footer>
     <span class="footer-logo">Prime Ride</span>
-    <p>(c) 2025 Prime Ride. Tous droits reserves.</p>
+    <p>(c) 2026 Prime Ride. Tous droits reserves.</p>
     <div class="footer-links">
       <a href="#">Politique de confidentialite</a>
       <a href="#">Conditions generales</a>
@@ -815,76 +901,142 @@
 /* -- Donnees ------------------------- */
 const CARS = {
   citadine: {
-    label: 'Citadines', icon: '',
+    label: 'Citadines', icon: 'img/Peugeot 208.jpg',
     sub: 'Compactes & economiques - ideales pour la ville',
     vehicles: [
-      { id:'c1', name:'Renault Clio',   icon:'', img:'', price:2500, badge:'Economique',
+      { id:'c1', name:'Renault Clio',   icon:'', img:'img/Renault Clio.jpg', price:2500, badge:'Economique',
         desc:'Parfaite pour la ville, consommation faible et facile a garer.',
         specs:['Essence','5 places','Manuelle','Illimite'] },
-      { id:'c2', name:'Peugeot 208',    icon:'', img:'', price:2800, badge:'Populaire',
+      { id:'c2', name:'Peugeot 208',    icon:'', img:'img/Peugeot 208.jpg', price:2800, badge:'Populaire',
         desc:'Design moderne, equipements complets et conduite agreable.',
         specs:['Diesel','5 places','Automatique','Illimite'] },
-      { id:'c3', name:'Dacia Sandero',  icon:'', img:'', price:1900, badge:'Budget',
+      { id:'c3', name:'Dacia Sandero',  icon:'', img:'img/dacia sandero.jpg', price:1900, badge:'Budget',
         desc:'Le meilleur rapport qualite-prix pour vos deplacements quotidiens.',
         specs:['Essence','5 places','Manuelle','300 km/j'] },
-      { id:'c4', name:'Hyundai i10',    icon:'', img:'', price:1700, badge:'Mini',
+      { id:'c4', name:'Hyundai i10',    icon:'', img:'img/Hyundai i10.jpg', price:1700, badge:'Mini',
         desc:'Tres compacte, ideale pour le stationnement en centre-ville.',
         specs:['Essence','4 places','Manuelle','250 km/j'] },
+      { id:'c5', name:'Fiat 500',       icon:'', img:'img/fiat 500.jpeg', price:1800, badge:'Style',
+        desc:'Iconique et charmante, parfaite pour les trajets urbains.',
+        specs:['Essence','4 places','Manuelle','200 km/j'] },
+      { id:'c6', name:'Volkswagen Polo',icon:'', img:'img/Volkswagen Polo.jpg', price:2200, badge:'Fiable',
+        desc:'Solide et economique, un choix tres populaire.',
+        specs:['Diesel','5 places','Manuelle','Illimite'] },
     ]
   },
   suv: {
-    label: 'SUV', icon: '',
+    label: 'SUV', icon: 'img/toyota RAV4.jpg',
     sub: 'Spacieux & robustes - pour la famille ou l\'aventure',
     vehicles: [
-      { id:'s1', name:'Toyota RAV4',    icon:'', img:'', price:5500, badge:'Famille',
+      { id:'s1', name:'Toyota RAV4',    icon:'', img:'img/toyota RAV4.jpg', price:5500, badge:'Famille',
         desc:'SUV spacieux avec traction integrale et grand coffre.',
         specs:['Hybride','5 places','Automatique','Illimite'] },
-      { id:'s2', name:'Hyundai Tucson', icon:'', img:'', price:4800, badge:'Confort',
+      { id:'s2', name:'Hyundai Tucson', icon:'', img:'img/Hyundai Tucson.jpg', price:4800, badge:'Confort',
         desc:'Habitacle premium, technologie avancee et silence de roulement.',
         specs:['Diesel','5 places','Automatique','Illimite'] },
-      { id:'s3', name:'Dacia Duster',   icon:'', img:'', price:3500, badge:'Aventure',
+      { id:'s3', name:'Dacia Duster',   icon:'', img:'img/dacia duster.jpg', price:3500, badge:'Aventure',
         desc:'Robuste et fiable pour la ville comme pour les pistes.',
         specs:['Essence','5 places','Manuelle','350 km/j'] },
+      { id:'s4', name:'Peugeot 3008',   icon:'', img:'img/Peugeot 3008.jpg', price:5200, badge:'Premium',
+        desc:'Design sophistique et confort exceptionnel.',
+        specs:['Diesel','5 places','Automatique','Illimite'] },
+      { id:'s5', name:'Nissan Qashqai',icon:'', img:'img/Nissan Qashqai.jpg', price:4200, badge:'Polyvalent',
+        desc:'SUV equilibre parfait pour tous les usages.',
+        specs:['Essence','5 places','Automatique','Illimite'] },
+      { id:'s6', name:'Kia Sportage',  icon:'', img:'img/Kia Sportage.jpg', price:4600, badge:'Moderne',
+        desc:'Technologie de pointe et garantie longue.',
+        specs:['Hybride','5 places','Automatique','Illimite'] },
     ]
   },
   berline: {
-    label: 'Berlines', icon: '',
+    label: 'Berlines', icon: 'img/mercedes classe c.jpg',
     sub: 'Elegance & confort - voyagez avec style',
     vehicles: [
-      { id:'b1', name:'Mercedes Classe C', icon:'', img:'', price:8000, badge:'Prestige',
+      { id:'b1', name:'Mercedes Classe C', icon:'', img:'img/mercedes classe c.jpg', price:8000, badge:'Prestige',
         desc:'Luxe absolu, finitions haut de gamme et conduite enveloppante.',
         specs:['Essence','5 places','Automatique','Illimite'] },
-      { id:'b2', name:'BMW Serie 3',       icon:'', img:'', price:7500, badge:'Sportive',
+      { id:'b2', name:'BMW Serie 3',       icon:'', img:'img/BMW serie3.jpg', price:7500, badge:'Sportive',
         desc:'Plaisir de conduire au rendez-vous, dynamisme et confort.',
         specs:['Diesel','5 places','Automatique','Illimite'] },
-      { id:'b3', name:'Toyota Camry',      icon:'', img:'', price:4500, badge:'Fiable',
+      { id:'b3', name:'Toyota Camry',      icon:'', img:'img/toyota camry.jpg', price:4500, badge:'Fiable',
         desc:'Fiabilite legendaire avec grand espace interieur.',
         specs:['Hybride','5 places','Automatique','Illimite'] },
+      { id:'b4', name:'Audi A4',          icon:'', img:'img/Audi A4.jpg', price:6800, badge:'Technologie',
+        desc:'Innovation technologique et confort premium.',
+        specs:['Diesel','5 places','Automatique','Illimite'] },
+      { id:'b5', name:'Peugeot 508',     icon:'', img:'img/Peugeot 508.jpg', price:4200, badge:'Elegance',
+        desc:'Design francais et confort de conduite exceptionnel.',
+        specs:['Diesel','5 places','Automatique','Illimite'] },
+      { id:'b6', name:'Volkswagen Passat',icon:'', img:'img/Volkswagen Passat.jpg', price:3900, badge:'Confort',
+        desc:'Spacieuse et confortable pour les longs trajets.',
+        specs:['Essence','5 places','Automatique','Illimite'] },
     ]
   },
   utilitaire: {
-    label: 'Utilitaires', icon: '',
+    label: 'Utilitaires', icon: 'img/renault trafic.jpg',
     sub: 'Grand volume - pour vos demenagements et livraisons',
     vehicles: [
-      { id:'u1', name:'Renault Trafic',  icon:'', img:'', price:6000, badge:'Grand volume',
+      { id:'u1', name:'Renault Trafic',  icon:'', img:'img/renault trafic.jpg', price:6000, badge:'Grand volume',
         desc:'Ideal pour demenagements ou transport de materiel volumineux.',
         specs:['Diesel','3 places','Manuelle','300 km/j'] },
-      { id:'u2', name:'Peugeot Partner', icon:'', img:'', price:3800, badge:'Compact',
+      { id:'u2', name:'Peugeot Partner', icon:'', img:'img/peugeot partner.jpg', price:3800, badge:'Compact',
         desc:'Utilitaire compact pour livraisons et petits demenagements.',
         specs:['Diesel','2 places','Manuelle','Illimite'] },
+      { id:'u3', name:'Ford Transit',    icon:'', img:'img/ford transit.jpg', price:6500, badge:'Robuste',
+        desc:'Fourgon polyvalent pour tous types de transport.',
+        specs:['Diesel','3 places','Manuelle','300 km/j'] },
+      { id:'u4', name:'Citroen Berlingo',icon:'', img:'img/citroen Berlingo.jpg', price:3200, badge:'Pratique',
+        desc:'Compact et facile a conduire en ville.',
+        specs:['Diesel','2 places','Manuelle','Illimite'] },
+      { id:'u5', name:'Mercedes Vito',  icon:'', img:'img/mercedes vito.jpg', price:7200, badge:'Premium',
+        desc:'Utilitaire haut de gamme avec confort optimal.',
+        specs:['Diesel','3 places','Automatique','Illimite'] },
+      { id:'u6', name:'Fiat Ducato',    icon:'', img:'img/Fiat Ducato.jpg', price:5800, badge:'Spacieux',
+        desc:'Grand volume ideal pour les demenagements importants.',
+        specs:['Diesel','3 places','Manuelle','250 km/j'] },
     ]
   }
 };
 
 /* -- Init ---------------------------- */
 const params = new URLSearchParams(window.location.search);
-const catKey = params.get('cat') || 'citadine';
-const catData = CARS[catKey] || CARS['citadine'];
+const catKey = params.get('cat');
+let catData = null;
 
-document.title = `Prime Ride - ${catData.label}`;
-// Category image is handled by the placeholder for now.
-document.getElementById('cat-title').textContent = catData.label;
-document.getElementById('cat-sub').textContent   = catData.sub;
+// If no category selected, show selection page
+if (!catKey) {
+  document.getElementById('category-selection').classList.add('active');
+  document.getElementById('cat-banner').style.display = 'none';
+  document.querySelector('.toolbar').style.display = 'none';
+  document.getElementById('cars-grid').style.display = 'none';
+} else {
+  // Show category content
+  document.getElementById('category-selection').style.display = 'none';
+  document.getElementById('cat-banner').style.display = 'block';
+  document.querySelector('.toolbar').style.display = 'flex';
+  document.getElementById('cars-grid').style.display = 'grid';
+  
+  catData = CARS[catKey] || CARS['citadine'];
+  document.title = `Prime Ride - ${catData.label}`;
+  document.getElementById('cat-title').textContent = catData.label;
+  document.getElementById('cat-sub').textContent   = catData.sub;
+  
+  // Set icon based on category
+  const iconMap = {
+    'citadine': 'fa-city',
+    'suv': 'fa-car-side',
+    'berline': 'fa-taxi',
+    'utilitaire': 'fa-truck'
+  };
+  const catIcon = document.getElementById('cat-icon');
+  catIcon.className = `fas ${iconMap[catKey] || 'fa-city'}`;
+  
+  renderCars();
+}
+
+function selectCategory(cat) {
+  window.location.href = `vehicules.html?cat=${cat}`;
+}
 
 function renderCars() {
   const sort = document.getElementById('sort-select').value;
@@ -904,7 +1056,7 @@ function renderCars() {
     card.className = 'car-card';
     card.href = url;
     card.innerHTML = `
-      <div class="car-thumb"><img src="${car.img || 'placeholder.jpg'}" alt="${car.name}" style="max-height: 100%; max-width: 100%; object-fit: contain;"></div>
+      <div class="car-thumb"><img src="${car.img || 'img/audi-r8.jpg'}" alt="${car.name}"></div>
       <div class="car-body">
         <div class="car-body-top">
           <h3>${car.name}</h3>
@@ -928,4 +1080,3 @@ renderCars();
 
 </body>
 </html>
-

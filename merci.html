@@ -757,29 +757,8 @@
 <div class="confetti-wrap" id="confetti"></div>
 
   <header>
-    <nav>
-      <a href="index.html" class="nav-logo">
-        <div class="nav-logo__car">
-          <svg viewBox="120 70 650 120" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" stroke="#c8a45a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M120 150 C95 140, 85 120, 70 105 C95 108, 110 102, 120 88 C130 105, 150 110, 165 115 C150 126, 145 140, 150 155" />
-              <path d="M145 145 C120 132, 110 110, 95 92 C125 95, 140 88, 150 70 C160 90, 180 98, 195 104 C175 118, 168 132, 170 150" />
-              <path d="M165 125 C230 95, 310 78, 390 78 C455 78, 520 92, 575 110 C610 122, 650 124, 690 125" />
-              <path d="M300 110 C345 70, 430 65, 515 82 C545 88, 570 97, 600 108" />
-              <path d="M325 106 C365 82, 425 78, 485 88 C505 91, 523 97, 540 104" />
-              <path d="M248 120 C275 102, 305 96, 335 98" />
-              <path d="M180 145 C250 160, 335 166, 425 164 C515 162, 600 154, 675 140" />
-              <path d="M675 140 C705 140, 720 150, 735 165" />
-              <path d="M690 126 C718 130, 736 143, 748 158" />
-              <path d="M655 165 C660 140, 680 126, 705 126 C725 126, 742 140, 748 160" />
-              <path d="M245 170 C250 145, 270 130, 295 130 C320 130, 338 145, 343 165" />
-              <path d="M180 165 C235 178, 315 182, 400 180 C500 178, 585 172, 655 165" />
-            </g>
-          </svg>
-        </div>
-        <span class="nav-logo__name">Prime Ride</span>
-      </a>
-
+    <nav style="border-bottom:none; backdrop-filter:none; background:transparent;">
+      <a class="logo" href="index.html">Prime Ride</a>
       <div class="menu">
         <a href="index.html">Accueil</a>
         <a href="about.html">A propos</a>
@@ -789,11 +768,11 @@
         <a href="contact.html">Contact</a>
       </div>
 
-      <div class="nav-right">
-        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="vehicules.html" class="login-btn">Reserver</a>
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="vehicules.html" class="book-now-btn">Reserver</a>
       </div>
     </nav>
   </header>
@@ -812,7 +791,7 @@
   <!-- Recap -->
   <div class="recap-card">
     <div class="recap-header">
-      <div class="recap-car-icon" style="background:transparent;"><img id="r-img" src="placeholder.jpg" style="max-width:100%; max-height:100%; object-fit:contain;" alt="Vehicule"></div>
+      <div class="recap-car-icon" style="background:transparent;"><img id="r-img" src="img/audi-r8.jpg" style="max-width:100%; max-height:100%; object-fit:contain;" alt="Vehicule"></div>
       <div class="recap-car-info">
         <h2 id="r-name">-</h2>
         <p id="r-cat">-</p>
@@ -873,7 +852,7 @@
   <!-- ---------- FOOTER ---------- -->
   <footer>
     <span class="footer-logo">Prime Ride</span>
-    <p>(c) 2025 Prime Ride. Tous droits reserves.</p>
+    <p>(c) 2026 Prime Ride. Tous droits reserves.</p>
     <div class="footer-links">
       <a href="#">Politique de confidentialite</a>
       <a href="#">Conditions generales</a>
@@ -898,7 +877,7 @@ if (data) {
   document.getElementById('client-prenom').textContent = prenom + ' !';
 
   /* Header recap */
-  // document.getElementById('r-icon').textContent = data.icon;
+  document.getElementById('r-img').src = data.icon;
   document.getElementById('r-name').textContent = data.vehicule;
   document.getElementById('r-cat').textContent  = data.categorie + ' - ' + data.duree;
 
@@ -941,4 +920,3 @@ for (let i = 0; i < 60; i++) {
 
 </body>
 </html>
-
